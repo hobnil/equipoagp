@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Tareas - Equipo AGP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@latest"></script>
+    <style>
+        [v-cloak] { display: none; }
+        .fade-enter-active, .fade-leave-active { transition: opacity 0.3s; }
+        .fade-enter, .fade-leave-to { opacity: 0; }
+        .slide-enter-active { animation: slideIn 0.3s ease-out; }
+        @keyframes slideIn { from { transform: translateY(-10px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 to-slate-100 text-slate-800 font-sans">
+
+<!-- Header -->
+<header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-indigo-600 to-indigo-700 rounded-lg flex items-center justify-center text-white font-bold shadow-md">
+                    AG
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-slate-900">Equipo AGP</h1>
+                    <p class="text-xs text-slate-500 font-medium">Gestor de Proyectos y Tareas</p>
+                </div>
+            </div>
+            <div class="text-right">
+                <p class="text-xs text-slate-500">Dirección: Antonio Gámez</p>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Navigation Tabs -->
+<div class="bg-white border-b border-slate-200 sticky top-16 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex gap-8">
+            <button onclick="switchView('team')" class="tab-btn active py-4 px-2 border-b-2 border-indigo-600 text-indigo-600 font-semibold text-sm transition-all hover:text-indigo-700" data-tab="team">
+                👥 Equipo
+            </button>
+            <button onclick="switchView('projects')" class="tab-btn py-4 px-2 border-b-2 border-transparent text-slate-600 font-semibold text-sm transition-all hover:text-slate-800" data-tab="projects">
+                📋 Proyectos
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content -->
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    
+    <!-- VISTA DE EQUIPO -->
+    <div id="team-view" class="view-content">
+        
+        <!-- CEO Card -->
+        <div id="ceo-card" class="mb-10">
+            <div class="bg-white rounded-xl shadow-lg border-2 border-indigo-100 overflow-hidden">
+                <!-- CEO Header -->
+                <div class="bg-gradient-to-r from-slate-900 to-slate-800 px-6 py-5 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 bg-yellow-400 rounded-full flex items-center justify-center text-slate-900 font-bold text-lg">
+                            👑
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold text-white">Antonio Gámez</h2>
+                            <p class="text-sm text-slate-300">CEO / Dirección General</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-xs text-slate-400">Supervisión Global</p>
+                    </div>
+                </div>
+                
+                <!-- CEO Projects Grid -->
+                <div class="p-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="bg-gradient-to-br from-indigo-50 to-indigo-100 rounded-lg p-4 border border-indigo-200">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="inline-block w-2 h-2 bg-indigo-600 rounded-full"></span>
+                                <h3 class="font-bold text-indigo-900">Consulado</h3>
+                            </div>
+                            <p class="text-xs text-indigo-700">Supervisión de gestión, coordinación y contenido</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-lg p-4 border border-purple-200">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="inline-block w-2 h-2 bg-purple-600 rounded-full"></span>
+                                <h3 class="font-bold text-purple-900">Marca Personal</h3>
+                            </div>
+                            <p class="text-xs text-purple-700">Supervisión de contenido y presencia digital</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-pink-50 to-pink-100 rounded-lg p-4 border border-pink-200">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="inline-block w-2 h-2 bg-pink-600 rounded-full"></span>
+                                <h3 class="font-bold text-pink-900">Podcast</h3>
+                            </div>
+                            <p class="text-xs text-pink-700">Supervisión de contenido y producción</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg p-4 border border-blue-200">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="inline-block w-2 h-2 bg-blue-600 rounded-full"></span>
+                                <h3 class="font-bold text-blue-900">InvierteEnRD</h3>
+                            </div>
+                            <p class="text-xs text-blue-700">Supervisión de contenido y web</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-lg p-4 border border-green-200">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="inline-block w-2 h-2 bg-green-600 rounded-full"></span>
+                                <h3 class="font-bold text-green-900">PlanV</h3>
+                            </div>
+                            <p class="text-xs text-green-700">Supervisión de contenido y audiovisuales</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-amber-50 to-amber-100 rounded-lg p-4 border border-amber-200">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="inline-block w-2 h-2 bg-amber-600 rounded-full"></span>
+                                <h3 class="font-bold text-amber-900">Bodega809</h3>
+                            </div>
+                            <p class="text-xs text-amber-700">Supervisión de contenido y web</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-red-50 to-red-100 rounded-lg p-4 border border-red-200">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="inline-block w-2 h-2 bg-red-600 rounded-full"></span>
+                                <h3 class="font-bold text-red-900">PRM</h3>
+                            </div>
+                            <p class="text-xs text-red-700">Supervisión de redes y contenido</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Team Members Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="team-grid">
+            <!-- Las tarjetas de miembros se generarán aquí -->
+        </div>
+    </div>
+
+    <!-- VISTA DE PROYECTOS -->
+    <div id="projects-view" class="view-content hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6" id="projects-grid">
+            <!-- Las tarjetas de proyectos se generarán aquí -->
+        </div>
+    </div>
+
+</main>
+
+<!-- Footer -->
+<footer class="bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center">
+        <p class="text-xs text-slate-500">© 2025 Equipo Antonio Gámez. Panel de Control Interno.</p>
+    </div>
+</footer>
+
+<!-- Modal para editar tareas -->
+<div id="modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-white rounded-lg shadow-xl p-6 max-w-md w-full mx-4">
+        <h3 class="text-lg font-bold text-slate-900 mb-4" id="modal-title">Editar Tarea</h3>
+        <input type="text" id="modal-input" class="w-full border border-slate-300 rounded-lg px-4 py-2 mb-4 focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Ingrese la tarea">
+        <div class="flex gap-3 justify-end">
+            <button onclick="closeModal()" class="px-4 py-2 text-slate-600 hover:bg-slate-100 rounded-lg transition">Cancelar</button>
+            <button onclick="saveTask()" class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition">Guardar</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// Datos del equipo
+const teamData = [
+    {
+        id: 1,
+        name: "Antonio Gámez",
+        role: "CEO / Dirección General",
+        isCeo: true,
+        projects: [
+            { name: "Consulado", tasks: ["Supervisión Global", "Coordinación estratégica"] },
+            { name: "Marca Personal", tasks: ["Supervisión Global", "Estrategia digital"] },
+            { name: "Podcast", tasks: ["Supervisión Global", "Estrategia de contenido"] },
+            { name: "InvierteEnRD", tasks: ["Supervisión Global", "Dirección"] },
+            { name: "PlanV", tasks: ["Supervisión Global", "Coordinación"] },
+            { name: "Bodega809", tasks: ["Supervisión Global", "Dirección"] },
+            { name: "PRM", tasks: ["Supervisión Global", "Estrategia"] }
+        ]
+    },
+    {
+        id: 2,
+        name: "Yamell",
+        role: "Coordinación",
+        isCeo: false,
+        projects: [
+            { name: "Consulado", tasks: ["Gestión General", "Coordinación de equipos", "Seguimiento de tareas"] },
+            { name: "PRM", tasks: ["Gestión General", "Coordinación de contenido"] }
+        ]
+    },
+    {
+        id: 3,
+        name: "Paulette",
+        role: "Gestión Multi-proyecto",
+        isCeo: false,
+        projects: [
+            { name: "Consulado", tasks: ["Soporte gestión", "Coordinación administrativa"] },
+            { name: "Podcast", tasks: ["Coordinación", "Soporte administrativo"] },
+            { name: "InvierteEnRD", tasks: ["Coordinación", "Gestión de recursos"] },
+            { name: "PlanV", tasks: ["Soporte", "Coordinación"] },
+            { name: "Bodega809", tasks: ["Soporte", "Gestión administrativa"] }
+        ]
+    },
+    {
+        id: 4,
+        name: "Hobnil",
+        role: "Contenido & Web",
+        isCeo: false,
+        projects: [
+            { name: "Consulado", tasks: ["Creación de contenido", "Gestión web", "Presentaciones"] },
+            { name: "Marca Personal", tasks: ["Creación de contenido", "Gestión web", "Presentaciones"] },
+            { name: "Podcast", tasks: ["Creación de contenido", "Gestión web", "Presentaciones"] },
+            { name: "InvierteEnRD", tasks: ["Creación de contenido", "Gestión web"] },
+            { name: "PlanV", tasks: ["Creación de contenido", "Diseño"] },
+            { name: "Bodega809", tasks: ["Creación de contenido", "Gestión web"] }
+        ]
+    },
+    {
+        id: 5,
+        name: "Smarlyn",
+        role: "Audiovisuales",
+        isCeo: false,
+        projects: [
+            { name: "Consulado", tasks: ["Grabación de vídeos", "Fotografía", "Edición"] },
+            { name: "Marca Personal", tasks: ["Grabación de vídeos", "Fotografía", "Edición"] },
+            { name: "Podcast", tasks: ["Grabación de vídeos", "Fotografía", "Producción"] },
+            { name: "PlanV", tasks: ["Grabación de vídeos", "Fotografía", "Edición"] },
+            { name: "Bodega809", tasks: ["Grabación de vídeos", "Fotografía", "Edición"] }
+        ]
+    },
+    {
+        id: 6,
+        name: "Massiel",
+        role: "Prensa & Comunicación",
+        isCeo: false,
+        projects: [
+            { name: "Consulado", tasks: ["Gestión de prensa", "Correo electrónico", "Comunicados"] },
+            { name: "Marca Personal", tasks: ["Gestión de prensa", "Correo electrónico", "Relaciones públicas"] },
+            { name: "PRM", tasks: ["Publicación en redes", "Gestión de contenido"] }
+        ]
+    },
+    {
+        id: 7,
+        name: "Carmen",
+        role: "Gestión de Medios",
+        isCeo: false,
+        projects: [
+            { name: "Marca Personal", tasks: ["Gestión de X (Twitter)", "Gestión de prensa", "Monitoreo"] },
+            { name: "PRM", tasks: ["Propuesta de contenido", "Estrategia de redes"] }
+        ]
+    },
+    {
+        id: 8,
+        name: "Déborah",
+        role: "Community Management",
+        isCeo: false,
+        projects: [
+            { name: "Consulado", tasks: ["Publicación en redes", "Interacción con comunidad", "Respuesta a comentarios"] },
+            { name: "Marca Personal", tasks: ["Publicación en redes", "Community engagement", "Moderación"] }
+        ]
+    },
+    {
+        id: 9,
+        name: "Antonio Gunior",
+        role: "Creador",
+        isCeo: false,
+        projects: [
+            { name: "PlanV", tasks: ["Creación de contenido", "Producción", "Edición"] }
+        ]
+    }
+];
+
+const projectsData = [
+    {
+        name: "Consulado",
+        color: "indigo",
+        description: "Gestión de página web, email marketing, redes sociales y diseño gráfico",
+        responsibilities: [
+            { person: "Yamell", role: "Gestión General, Coordinación" },
+            { person: "Paulette", role: "Soporte gestión" },
+            { person: "Hobnil", role: "Creación de contenido, Web, Presentaciones" },
+            { person: "Smarlyn", role: "Grabación de vídeos y fotos" },
+            { person: "Massiel", role: "Prensa y correo electrónico" },
+            { person: "Déborah", role: "Publicación en redes" }
+        ]
+    },
+    {
+        name: "Marca Personal",
+        color: "purple",
+        description: "Gestión de página web, redes sociales y diseño gráfico",
+        responsibilities: [
+            { person: "Hobnil", role: "Creación de contenido, Web, Presentaciones" },
+            { person: "Smarlyn", role: "Grabación de vídeos y fotos" },
+            { person: "Massiel", role: "Prensa y correo electrónico" },
+            { person: "Carmen", role: "Gestión de X (Twitter) y Prensa" },
+            { person: "Déborah", role: "Publicación en redes" }
+        ]
+    },
+    {
+        name: "Podcast",
+        color: "pink",
+        description: "Página web, redes sociales y diseño gráfico (en definición)",
+        responsibilities: [
+            { person: "Paulette", role: "Coordinación" },
+            { person: "Hobnil", role: "Creación de contenido, Web, Presentaciones" },
+            { person: "Smarlyn", role: "Grabación de vídeos y fotos" }
+        ]
+    },
+    {
+        name: "InvierteEnRD",
+        color: "blue",
+        description: "Página web, redes sociales y diseño gráfico (en definición)",
+        responsibilities: [
+            { person: "Paulette", role: "Coordinación" },
+            { person: "Hobnil", role: "Creación de contenido, Web" }
+        ]
+    },
+    {
+        name: "PlanV",
+        color: "green",
+        description: "Redes sociales y diseño gráfico con audiovisuales",
+        responsibilities: [
+            { person: "Paulette", role: "Soporte" },
+            { person: "Hobnil", role: "Creación de contenido" },
+            { person: "Smarlyn", role: "Grabación de vídeos y fotos" },
+            { person: "Antonio Gunior", role: "Creación de contenido" }
+        ]
+    },
+    {
+        name: "Bodega809",
+        color: "amber",
+        description: "Página web, redes sociales y diseño gráfico (en validación)",
+        responsibilities: [
+            { person: "Paulette", role: "Soporte" },
+            { person: "Hobnil", role: "Creación de contenido, Web" },
+            { person: "Smarlyn", role: "Grabación de vídeos y fotos" }
+        ]
+    },
+    {
+        name: "PRM",
+        color: "red",
+        description: "Gestión de redes sociales y contenido",
+        responsibilities: [
+            { person: "Yamell", role: "Gestión General" },
+            { person: "Massiel", role: "Publicación en redes" },
+            { person: "Carmen", role: "Propuesta de contenido" }
+        ]
+    }
+];
+
+let currentEditingTask = null;
+let currentEditingMember = null;
+
+// Función para cambiar de vista
+function switchView(view) {
+    document.querySelectorAll('.view-content').forEach(el => el.classList.add('hidden'));
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active', 'border-indigo-600', 'text-indigo-600');
+        btn.classList.add('border-transparent', 'text-slate-600');
+    });
+    
+    if (view === 'team') {
+        document.getElementById('team-view').classList.remove('hidden');
+        document.querySelector('[data-tab="team"]').classList.add('active', 'border-indigo-600', 'text-indigo-600');
+        renderTeamView();
+    } else {
+        document.getElementById('projects-view').classList.remove('hidden');
+        document.querySelector('[data-tab="projects"]').classList.add('active', 'border-indigo-600', 'text-indigo-600');
+        renderProjectsView();
+    }
+}
+
+// Renderizar vista de equipo
+function renderTeamView() {
+    const grid = document.getElementById('team-grid');
+    grid.innerHTML = '';
+    
+    const staff = teamData.filter(m => !m.isCeo);
+    
+    staff.forEach(member => {
+        grid.innerHTML += createMemberCard(member);
+    });
+    
+    attachMemberCardListeners();
+}
+
+// Crear tarjeta de miembro
+function createMemberCard(member) {
+    const projectsHtml = member.projects.map((proj, pIdx) => `
+        <div class="bg-slate-50 rounded-lg p-3 border border-slate-200 hover:border-indigo-300 transition">
+            <div class="flex items-center justify-between mb-2">
+                <span class="bg-indigo-100 text-indigo-700 text-xs font-bold px-2 py-1 rounded uppercase">
+                    ${proj.name}
+                </span>
+                <button class="add-task-btn text-slate-300 hover:text-indigo-600 transition p-1" data-member-id="${member.id}" data-project-idx="${pIdx}" title="Añadir tarea">
+                    ➕
+                </button>
+            </div>
+            <ul class="space-y-1">
+                ${proj.tasks.map((task, tIdx) => `
+                    <li class="flex items-start justify-between group py-1 px-2 rounded hover:bg-white transition">
+                        <span class="text-xs text-slate-600 flex-1">${task}</span>
+                        <div class="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <button class="edit-task-btn text-slate-400 hover:text-indigo-600 p-0.5" data-member-id="${member.id}" data-project-idx="${pIdx}" data-task-idx="${tIdx}" title="Editar">
+                                ✏️
+                            </button>
+                            <button class="delete-task-btn text-slate-400 hover:text-red-600 p-0.5" data-member-id="${member.id}" data-project-idx="${pIdx}" data-task-idx="${tIdx}" title="Eliminar">
+                                🗑️
+                            </button>
+                        </div>
+                    </li>
+                `).join('')}
+            </ul>
+            ${proj.tasks.length === 0 ? '<p class="text-xs text-slate-400 italic text-center py-2">Sin tareas</p>' : ''}
+        </div>
+    `).join('');
+    
+    return `
+        <div class="bg-white rounded-lg shadow-md hover:shadow-lg transition border border-slate-200 overflow-hidden">
+            <div class="bg-gradient-to-r from-slate-700 to-slate-800 px-4 py-4">
+                <h3 class="font-bold text-white text-base">${member.name}</h3>
+                <p class="text-xs text-slate-300">${member.role}</p>
+            </div>
+            <div class="p-4 space-y-3 max-h-96 overflow-y-auto">
+                ${projectsHtml}
+            </div>
+        </div>
+    `;
+}
+
+// Renderizar vista de proyectos
+function renderProjectsView() {
+    const grid = document.getElementById('projects-grid');
+    grid.innerHTML = '';
+    
+    projectsData.forEach(project => {
+        const colorClasses = {
+            indigo: 'from-indigo-50 to-indigo-100 border-indigo-200 text-indigo-900',
+            purple: 'from-purple-50 to-purple-100 border-purple-200 text-purple-900',
+            pink: 'from-pink-50 to-pink-100 border-pink-200 text-pink-900',
+            blue: 'from-blue-50 to-blue-100 border-blue-200 text-blue-900',
+            green: 'from-green-50 to-green-100 border-green-200 text-green-900',
+            amber: 'from-amber-50 to-amber-100 border-amber-200 text-amber-900',
+            red: 'from-red-50 to-red-100 border-red-200 text-red-900'
+        };
+        
+        const colors = colorClasses[project.color];
+        
+        grid.innerHTML += `
+            <div class="bg-white rounded-lg shadow-md hover:shadow-lg transition border border-slate-200 overflow-hidden">
+                <div class="bg-gradient-to-r ${colors} px-6 py-4 border-b">
+                    <h3 class="font-bold text-lg">${project.name}</h3>
+                    <p class="text-xs opacity-75 mt-1">${project.description}</p>
+                </div>
+                <div class="p-6">
+                    <h4 class="font-semibold text-slate-900 mb-4 text-sm">Responsables:</h4>
+                    <div class="space-y-3">
+                        ${project.responsibilities.map(resp => `
+                            <div class="flex items-start gap-3 p-3 bg-slate-50 rounded-lg border border-slate-200">
+                                <span class="inline-block w-2 h-2 bg-indigo-600 rounded-full mt-1.5 flex-shrink-0"></span>
+                                <div class="flex-1">
+                                    <p class="font-semibold text-sm text-slate-900">${resp.person}</p>
+                                    <p class="text-xs text-slate-600">${resp.role}</p>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            </div>
+        `;
+    });
+}
+
+// Adjuntar listeners a botones
+function attachMemberCardListeners() {
+    document.querySelectorAll('.add-task-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const memberId = parseInt(this.dataset.memberId);
+            const projectIdx = parseInt(this.dataset.projectIdx);
+            const member = teamData.find(m => m.id === memberId);
+            
+            if (member) {
+                member.projects[projectIdx].tasks.push('Nueva tarea...');
+                renderTeamView();
+            }
+        });
+    });
+    
+    document.querySelectorAll('.edit-task-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const memberId = parseInt(this.dataset.memberId);
+            const projectIdx = parseInt(this.dataset.projectIdx);
+            const taskIdx = parseInt(this.dataset.taskIdx);
+            
+            const member = teamData.find(m => m.id === memberId);
+            if (member) {
+                currentEditingTask = { memberId, projectIdx, taskIdx };
+                document.getElementById('modal-input').value = member.projects[projectIdx].tasks[taskIdx];
+                document.getElementById('modal').classList.remove('hidden');
+                document.getElementById('modal-input').focus();
+            }
+        });
+    });
+    
+    document.querySelectorAll('.delete-task-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const memberId = parseInt(this.dataset.memberId);
+            const projectIdx = parseInt(this.dataset.projectIdx);
+            const taskIdx = parseInt(this.dataset.taskIdx);
+            
+            const member = teamData.find(m => m.id === memberId);
+            if (member && confirm('¿Deseas eliminar esta tarea?')) {
+                member.projects[projectIdx].tasks.splice(taskIdx, 1);
+                renderTeamView();
+            }
+        });
+    });
+}
+
+// Guardar tarea editada
+function saveTask() {
+    if (!currentEditingTask) return;
+    
+    const newText = document.getElementById('modal-input').value.trim();
+    if (newText === '') {
+        alert('La tarea no puede estar vacía');
+        return;
+    }
+    
+    const member = teamData.find(m => m.id === currentEditingTask.memberId);
+    if (member) {
+        member.projects[currentEditingTask.projectIdx].tasks[currentEditingTask.taskIdx] = newText;
+        renderTeamView();
+    }
+    
+    closeModal();
+}
+
+// Cerrar modal
+function closeModal() {
+    document.getElementById('modal').classList.add('hidden');
+    currentEditingTask = null;
+}
+
+// Listeners del modal
+document.getElementById('modal-input').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') saveTask();
+    if (e.key === 'Escape') closeModal();
+});
+
+document.getElementById('modal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+});
+
+// Inicializar
+renderTeamView();
+</script>
+
+</body>
+</html>
